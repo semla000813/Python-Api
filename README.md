@@ -154,6 +154,18 @@ Samtliga sex fält är obligatoriska.
 | 404 | Not Found | Ingen mätning finns sparad. |
 | 422 | Unprocessable Entity | Inkommande data är ogiltig. |
 
+### Svar när ingen mätning finns
+
+Om ingen giltig temperaturmätning har tagits emot
+returnerar GET-endpointen HTTP-statuskod 404 Not Found
+med följande svar:
+
+```json
+{
+  "detail": "No inside temperature measurement found."
+}
+```
+
 ## Testning
 
 API:et har testats manuellt med Swagger UI.

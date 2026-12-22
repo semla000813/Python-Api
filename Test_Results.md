@@ -124,3 +124,18 @@ ny giltig mätning ersätter den tidigare mätningen.
 
 Samtliga genomförda testfall uppfyllde sina
 förväntade resultat.
+
+## Verifiering av installation och uppstart
+
+Installationen verifierades i en ny virtuell miljö
+för att säkerställa att projektet kan installeras
+och startas enligt instruktionerna i README.md.
+
+| Kontroll | Förväntat resultat | Faktiskt resultat | Status |
+|---|---|---|---|
+| Installation från requirements.txt | Samtliga beroenden installeras | Installationen lyckades | Godkänt |
+| Start av API med Uvicorn | API:et startar utan fel | API:et startades | Godkänt |
+| Tillgång till Swagger UI | Swagger öppnas och båda endpoints visas | Båda endpoints visas | Godkänt |
+
+Installations- och startinstruktionerna har därmed
+verifierats i en ny virtuell miljö.
