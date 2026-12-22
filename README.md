@@ -173,7 +173,7 @@ API:et har testats manuellt med Swagger UI.
 Testningen omfattar giltiga och ogiltiga mätningar,
 obligatoriska fält, validering, lagring och hämtning.
 
-Totalt genomfördes 25 manuella testfall.
+Totalt genomfördes 26 manuella testfall.
 
 Testfall och testresultat finns dokumenterade i
 [Test_Results.md](Test_Results.md)

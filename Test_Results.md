@@ -80,6 +80,8 @@ bort i taget.
 | TC-23 | Saknar timestamp | Fältet borttaget | 422 | 422 | Godkänt |
 | TC-24 | Giltig mätning bevaras efter ogiltiga anrop | GET efter valideringstester | 200 OK, 22.5 °C | 200, 22.5 °C | Godkänt |
 | TC-25 | Ny giltig mätning ersätter tidigare mätning | 25.8 °C | POST 201, GET 200, 25.8 °C | 201, 200, 25.8 °C | Godkänt |
+| TC-26 | Mottagning av mätdata från ClimateRelay | Inomhustemperatur från ClimateRelay | POST 201, GET 200 och giltig mätdata | 201, 200, 23.5 °C | Godkänt |
+
 
 ## Exempel på felsvar
 
@@ -106,8 +108,8 @@ mätningen avvisades.
 
 | Resultat | Antal |
 |---|---:|
-| Genomförda testfall | 25 |
-| Godkända testfall | 25 |
+| Genomförda testfall | 26 |
+| Godkända testfall | 26 |
 | Underkända testfall | 0 |
 
 ## Slutsats
@@ -139,3 +141,28 @@ och startas enligt instruktionerna i README.md.
 
 Installations- och startinstruktionerna har därmed
 verifierats i en ny virtuell miljö.
+
+
+## Integrationstest med ClimateRelay
+
+API:et testades tillsammans med den tillhandahållna
+relay-applikationen för att verifiera att verkliga
+anrop från ClimateRelay kan tas emot och hanteras.
+
+ClimateRelay startades med följande kommando:
+
+```powershell
+.\ClimateRelay.exe -type inside-temp -url "http://127.0.0.1:8000/api/measurements/inside/temperature"
+```
+
+API:et tog emot och accepterade mätdata med
+HTTP-statuskod 201 Created.
+
+Den senaste temperaturmätningen hämtades därefter
+via GET-endpointen i Swagger UI.
+
+Resultatet blev HTTP-statuskod 200 OK med ett
+temperaturvärde på 23.5 °C.
+
+Integrationstestet uppfyllde det förväntade resultatet.
+
