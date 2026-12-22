@@ -15,10 +15,26 @@ hämtning av temperaturmätningar.
 - Ramverk: FastAPI
 - Server: Uvicorn
 - Utvecklingsmiljö: Visual Studio Code
-- Testverktyg: Swagger UI
+- Testverktyg: Swagger UI och integrationstest med ClimateRelay
 - Testmetod: Manuell testning
 - Testdatum: 2026-12-22
-- URL: http://127.0.0.1:8000/docs
+- URL för Swagger UI: http://127.0.0.1:8000/docs
+
+API:et testades tillsammans med den tillhandahållna
+relay-applikationen för att verifiera att verkliga
+anrop från ClimateRelay kan tas emot och hanteras.
+
+ClimateRelay startades med följande kommando:
+
+```powershell
+.\ClimateRelay.exe -type inside-temp -url "http://127.0.0.1:8000/api/measurements/inside/temperature"
+```
+
+API:et tog emot och accepterade mätdata med
+HTTP-statuskod 201 Created.
+
+Integrationstestet uppfyllde det förväntade resultatet.
+
 
 ## Endpoints
 
@@ -33,6 +49,7 @@ hämtning av temperaturmätningar.
 - FastAPI och Uvicorn är installerade.
 - API:et är startat.
 - Swagger UI är tillgängligt i webbläsaren.
+- Tillgång till ClimateRelay-applikationen.
 
 ## Giltig testdata
 
@@ -126,43 +143,3 @@ ny giltig mätning ersätter den tidigare mätningen.
 
 Samtliga genomförda testfall uppfyllde sina
 förväntade resultat.
-
-## Verifiering av installation och uppstart
-
-Installationen verifierades i en ny virtuell miljö
-för att säkerställa att projektet kan installeras
-och startas enligt instruktionerna i README.md.
-
-| Kontroll | Förväntat resultat | Faktiskt resultat | Status |
-|---|---|---|---|
-| Installation från requirements.txt | Samtliga beroenden installeras | Installationen lyckades | Godkänt |
-| Start av API med Uvicorn | API:et startar utan fel | API:et startades | Godkänt |
-| Tillgång till Swagger UI | Swagger öppnas och båda endpoints visas | Båda endpoints visas | Godkänt |
-
-Installations- och startinstruktionerna har därmed
-verifierats i en ny virtuell miljö.
-
-
-## Integrationstest med ClimateRelay
-
-API:et testades tillsammans med den tillhandahållna
-relay-applikationen för att verifiera att verkliga
-anrop från ClimateRelay kan tas emot och hanteras.
-
-ClimateRelay startades med följande kommando:
-
-```powershell
-.\ClimateRelay.exe -type inside-temp -url "http://127.0.0.1:8000/api/measurements/inside/temperature"
-```
-
-API:et tog emot och accepterade mätdata med
-HTTP-statuskod 201 Created.
-
-Den senaste temperaturmätningen hämtades därefter
-via GET-endpointen i Swagger UI.
-
-Resultatet blev HTTP-statuskod 200 OK med ett
-temperaturvärde på 23.5 °C.
-
-Integrationstestet uppfyllde det förväntade resultatet.
-
