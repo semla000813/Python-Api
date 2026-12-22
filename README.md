@@ -29,6 +29,7 @@ API:et stängs av eller startas om.
 - Pydantic
 - Uvicorn
 - Swagger UI
+- ClimateRelay-applikation
 - Visual Studio Code
 - Git och GitHub
 
